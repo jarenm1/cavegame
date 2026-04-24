@@ -32,3 +32,5 @@ secrets.toml
 
 # Keep checked-in examples
 !/server/wrangler.toml.example
+server/.wrangler/
+/tools/

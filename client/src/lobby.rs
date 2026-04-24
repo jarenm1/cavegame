@@ -2,12 +2,12 @@ use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result};
 use crossterm::event::{KeyCode, KeyEvent, KeyEventKind};
-use ratatui::{layout::Rect, style::Color};
-use server::{
+use protocol::{
     CommandResponse, CreateLobbyRequest, EntityView, FoggedTile, Footprint, JoinLobbyRequest,
     LobbyJoinResponse, LobbyStatusResponse, PlayerCommand, PlayerPacket, Position, SessionAuth,
     StructureKind, TileKind, UnitKind, UnitOrderMode,
 };
+use ratatui::{layout::Rect, style::Color};
 
 use crate::game::{GameplaySnapshot, StyledCell};
 
@@ -434,7 +434,7 @@ impl LobbyState {
 
     fn select_next_owned_matching(
         &mut self,
-        predicate: impl Fn(&EntityView, server::PlayerId) -> bool,
+        predicate: impl Fn(&EntityView, protocol::PlayerId) -> bool,
         label: &str,
     ) {
         let Some(packet) = self.current_packet() else {
@@ -1253,7 +1253,11 @@ fn tile_cell(tile: TileKind, visible: bool) -> StyledCell {
     }
 }
 
-fn entity_cell(local_player: server::PlayerId, entity: &EntityView, selected: bool) -> StyledCell {
+fn entity_cell(
+    local_player: protocol::PlayerId,
+    entity: &EntityView,
+    selected: bool,
+) -> StyledCell {
     match (entity.structure, entity.unit, entity.owner == local_player) {
         (Some(StructureKind::Core), _, true) => StyledCell {
             ch: 'O',
@@ -1378,7 +1382,7 @@ fn entity_cell(local_player: server::PlayerId, entity: &EntityView, selected: bo
 fn overlay_entity(
     map_rows: &mut [Vec<StyledCell>],
     camera: RemoteCamera,
-    local_player: server::PlayerId,
+    local_player: protocol::PlayerId,
     entity: &EntityView,
     selected: bool,
 ) {
