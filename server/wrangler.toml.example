@@ -1,0 +1,18 @@
+name = "cavegame-server"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-04-22"
+
+[build]
+command = "env -u CARGO_BUILD_TARGET WORKER_BUILD_CACHE_DIR=\"$PWD/.worker-build-cache\" cargo run -q --locked --target $(cargo -vV | sed -n 's/^host: //p') --manifest-path ../tools/worker-build/Cargo.toml --bin worker-build --release -- --release"
+
+[observability.logs]
+enabled = true
+
+[durable_objects]
+bindings = [
+  { name = "GAME_LOBBY", class_name = "GameLobby" },
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GameLobby"]

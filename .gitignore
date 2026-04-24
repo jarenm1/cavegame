@@ -1,0 +1,34 @@
+/target
+/.direnv/
+/result
+/result-*
+/.wrangler/
+/.cargo/
+/server/.worker-build-cache/
+/server/.dev.vars
+/server/.env
+/server/.env.*
+/server/.secrets
+/server/.secrets.*
+/server/wrangler.toml
+/server/wrangler.json
+/server/wrangler.jsonc
+
+# Local credential and token files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+credentials.json
+credentials.toml
+secrets.toml
+
+# Cloudflare local auth/config
+.cloudflare/
+
+# Keep checked-in examples
+!/server/wrangler.toml.example
